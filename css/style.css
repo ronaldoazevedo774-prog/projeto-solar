@@ -132,9 +132,8 @@ main {
     width: 180px;
     height: 180px;
     object-fit: contain;
-    margin: 0 25px 15px 0;
+    margin: 20px 25px 15px 0;
     border-radius: 50%;
-    margin-top: 20px;
 }
 
 .numeros {
@@ -200,6 +199,146 @@ main {
     color: white;
 }
 
+main > h2 {
+    color: #ffb900;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.rochosos,
+.gigantes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.rochosos::before {
+    content: "Planetas rochosos";
+    grid-column: 1 / -1;
+    color: #91bff0;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.gigantes::before {
+    content: "Planetas gigantes";
+    grid-column: 1 / -1;
+    color: #91bff0;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.card {
+    background-color: #141e40;
+    border: 1px solid #293b75;
+    border-radius: 13px;
+    padding: 14px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #ffb900;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+    background-color: #080d20;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    padding: 10px;
+}
+
+.card h3 {
+    color: #91bff0;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.card ul {
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #b9c5dc;
+}
+
+.selo {
+    position: absolute;
+    top: 21px;
+    right: 21px;
+    background-color: #e43b4b;
+    color: white;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 1;
+}
+
+main > ol {
+    padding-left: 40px;
+    margin: 18px 0 20px;
+}
+
+main > ol li {
+    background-color: #141e40;
+    border-left: 4px solid #ffb900;
+    border-radius: 7px;
+    padding: 13px 14px;
+    margin-bottom: 9px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+main > h3 {
+    color: #91bff0;
+    font-size: 17px;
+    margin: 22px 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 490px;
+    max-width: 100%;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+th {
+    background-color: #253f91;
+    color: #dce3f2;
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    padding: 11px 12px;
+    border: 1px solid #293b75;
+}
+
+.nasa {
+    color: #ffb900;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.nasa:hover {
+    color: white;
+}
+
 .painel h2 {
     color: #ffb900;
     font-size: 32px;
@@ -253,13 +392,6 @@ button:hover {
     transform: scale(1.04);
 }
 
-select:focus-visible,
-button:focus-visible,
-nav a:focus-visible {
-    outline: 3px solid #e34b59;
-    outline-offset: 3px;
-}
-
 .painel .cartao {
     background-color: #ffffff;
     color: #333333;
@@ -293,9 +425,18 @@ footer {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
     outline: 3px solid #e34b59;
     outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+
+    .rochosos,
+    .gigantes {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 600px) {
@@ -346,6 +487,33 @@ button:focus-visible {
 
     .cartoes .cartao {
         flex-basis: 130px;
+    }
+
+    .rochosos,
+    .gigantes {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 180px;
+    }
+
+    main > ol {
+        padding-left: 35px;
+    }
+
+    main > ol li {
+        font-size: 14px;
+        padding: 11px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 10px;
     }
 
     footer {
